@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Центр управления кампаниями — B2B AdTech | UX/UI Кейс</title>
+  <meta name="description" content="Кейс продуктового дизайна B2B AdTech: Центр управления кампаниями. Проектирование онбординга рекламных платформ, снижение оттока и рост LTV.">
+
+  <!-- Подключение шрифтов Lora (заголовки) и Onest (основной текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Стили проекта -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%233dff81%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-size=%2254%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23000826%22>A</text></svg>">
+</head>
+<body class="theme-dark">
+
+  <!-- ==========================================
+       1. ВЕРХНЕЕ МЕНЮ (HEADER)
+       ========================================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+
+      <!-- Навигация по секциям кейса -->
+      <nav class="header__nav" aria-label="Навигация кейса">
+        <ul class="header__menu">
+          <li><a href="#context" class="header__menu-link">Контекст и задача</a></li>
+          <li><a href="#research" class="header__menu-link">Исследование</a></li>
+          <li><a href="#solutions" class="header__menu-link">Проектирование</a></li>
+          <li><a href="#metrics" class="header__menu-link">О метриках</a></li>
+          <li><a href="#faq" class="header__menu-link">Частые вопросы</a></li>
+
+          <!-- ВЫПАДАЮЩИЙ СПИСОК (ТОЛЬКО ЗАГОЛОВКИ, НЕПРОЗРАЧНЫЙ, СВЕТЛО-СЕРЫЙ АКТИВНЫЙ) -->
+          <li class="header__dropdown" id="navDropdown">
+            <button type="button" class="header__menu-link header__dropdown-toggle" id="dropdownToggle" aria-expanded="false" aria-haspopup="true">
+              <span>Проекты</span>
+              <svg class="header__dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="header__dropdown-menu" id="dropdownMenu" role="menu">
+              <a href="#hero" class="header__dropdown-item active" role="menuitem">
+                <span class="header__dropdown-title">B2B AdTech</span>
+              </a>
+              <a href="#research" class="header__dropdown-item" role="menuitem">
+                <span class="header__dropdown-title">EdTech Статистика</span>
+              </a>
+              <a href="#modalRequest" class="header__dropdown-item js-open-modal" role="menuitem">
+                <span class="header__dropdown-title">UX-Аудит и метрики</span>
+              </a>
+              <a href="#modalRequest" class="header__dropdown-item js-open-modal" role="menuitem">
+                <span class="header__dropdown-title">Дизайн-системы под ключ</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Правые кнопки: CV, TG и кнопка связи -->
+      <div class="header__actions">
+        <a href="#context" class="btn btn--header-dark" title="Резюме дизайнера">CV</a>
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn btn--header-dark" title="Telegram">TG</a>
+
+        <!-- Кнопка "Связаться" (вызывает модальное окно) -->
+        <button type="button" class="btn btn--primary btn--header-cta js-open-modal" id="headerCtaBtn">
+          Связаться
+        </button>
+
+        <!-- Мобильный бургер -->
+        <button type="button" class="header__burger" id="burgerBtn" aria-label="Открыть мобильное меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         2. HERO СЕКЦИЯ (ЦЕНТР УПРАВЛЕНИЯ КАМПАНИЯМИ)
+         Увеличенный отступ от кнопки до видео-плашки
+         ========================================== -->
+    <section class="hero" id="hero">
+      <div class="hero__glow-wrapper">
+        <img src="assets/images/ellipse-glow.svg" alt="" class="hero__glow-img" aria-hidden="true">
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Центр управления кампаниями
+        </h1>
+
+        <p class="hero__subtitle">
+          Продукт работает поверх рекламных платформ: маркетологам и агентствам не приходится открывать несколько сервисов. Все запуски, аналитика и бюджеты находятся в одном месте.
+        </p>
+
+        <a href="#solutions" class="btn btn--secondary hero__cta-btn">
+          Посмотреть макеты
+        </a>
+      </div>
+
+      <!-- ГЛАВНЫЙ МЕДИА-БЛОК HERO -->
+      <div class="hero__media-container">
+        <div class="media-frame media-frame--hero" data-media-target="hero-preview">
+          <video class="media-frame__video" data-src="assets/videos/preview.mp4" autoplay muted loop playsinline preload="none"></video>
+
+          <div class="media-frame__placeholder">
+            <div class="media-frame__icon">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <polygon points="10,8 16,12 10,16" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div class="media-frame__title">Главный экран Центра управления кампаниями</div>
+            <div class="media-frame__desc">Место под видео или широкоформатный скриншот онбординга (<code>assets/videos/preview.mp4</code>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. СЕКЦИЯ ЦЕЛЬ И ЗАДАЧИ (ТОГГЛ ИЗ 2 ПУНКТОВ)
+         ========================================== -->
+    <section class="section section--context" id="context">
+      <div class="container container--center">
+
+        <!-- ДВОЙНОЙ ТОГГЛ: ЦЕЛЬ | ЗАДАЧИ -->
+        <div class="capsule-toggle" id="contextToggle" role="tablist" aria-label="Переключение: цель и задачи">
+          <div class="capsule-toggle__indicator" id="toggleIndicator"></div>
+          <button type="button" class="capsule-toggle__btn active" data-tab="goal" role="tab" aria-selected="true">
+            Цель
+          </button>
+          <button type="button" class="capsule-toggle__btn" data-tab="tasks" role="tab" aria-selected="false">
+            Задачи
+          </button>
+        </div>
+
+        <!-- ТЕКСТОВЫЙ БЛОК ЦЕЛИ И ЗАДАЧ -->
+        <div class="context-story">
+          <div class="context-story__item" data-aspect="goal">
+            <p class="context-story__p">
+              Передо мной стояла <strong>цель повышения доли людей, завершивших онбординг создания рекламной кампании</strong>, а также <strong>процент повторного использования онбординга</strong> для создания маркетинговой системы кампаний, так как LTV не соответствовал бизнес-модели (отток пользователей происходил именно после попытки запуска первой кампании).
+            </p>
+          </div>
+
+          <div class="context-story__item" data-aspect="tasks" style="display: none;">
+            <p class="context-story__p">
+              Я поставил себе задачу <strong>найти критические точки онбординга и причины, почему пользователи проваливаются на конкретных шагах</strong>. Также мне было важно разделить интерфейсные и бизнесовые проблемы, так как, например, выход с онбординга из-за высокого прайса — проблема не дизайна, но при этом я бы мог повлиять на опыт взаимодействия с продуктом, подсветив тему заранее.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. СЕКЦИЯ ИССЛЕДОВАНИЕ
+         ========================================== -->
+    <section class="section" id="research">
+      <div class="container">
+
+        <!-- 4.1 Исследование аудитории -->
+        <div class="research-block">
+          <h2 class="section-heading">Исследование аудитории</h2>
+          <p class="research-text">
+            Я провёл 18 интервью с маркетологами, пользующимися сервисами, решающими аналогичные джобы. На основе этих кастдевов я и смог понять картину взаимодействия пользователя с флоу и вынуть общий портрет пользователя, который пользуется продуктом. Затем, проанализировав заметки, выявил 3 главных шага:
+            <strong>Выбор сервиса</strong>, в котором запускается реклама,
+            <strong>Ключевые фразы</strong>, выбор которых влияет на успешность запуска, и
+            <strong>Аудитория</strong>, где идёт детальная настройка.
+          </p>
+
+          <div class="media-frame media-frame--large" data-media-target="research-audience">
+            <img class="media-frame__img" src="assets/images/research-audience.webp" alt="Исследование аудитории">
+            <div class="media-frame__placeholder">
+              <div class="media-frame__title">Карта CJM и барьеры онбординга</div>
+              <div class="media-frame__desc">Скриншот доски исследования кастдевов (<code>assets/images/research-audience.webp</code>)</div>
+            </div>
+          </div>
+
+          <div class="caption-sample">
+            <strong>Выборка:</strong> продвинутые пользователи (грейд от Junior+ до Senior) сервисов Яндекс Директ, Google Ads, VK Ads, Click.ru, eLama.
+          </div>
+        </div>
+
+        <!-- 4.2 Исследование конкурентов -->
+        <div class="research-block">
+          <h2 class="section-heading">Исследование конкурентов</h2>
+          <p class="research-text">
+            Перед проектированием я разобрал, чем люди пользуются уже сейчас. Это прямые рекламные кабинеты (Яндекс Директ, VK Реклама, Google Ads) и сервисы, которые связывают несколько кампаний сразу (eLama, Click.ru). Для каждого сервиса я описал путь до первой кампании, который мог подсветить боли или точки контакта помимо рассматриваемого флоу, а также плюсы и минусы.
+          </p>
+
+          <div class="media-frame media-frame--large" data-media-target="research-competitors">
+            <img class="media-frame__img" src="assets/images/research-competitors.webp" alt="Исследование конкурентов">
+            <div class="media-frame__placeholder">
+              <div class="media-frame__title">Сравнительный аудит интерфейсов конкурентов</div>
+              <div class="media-frame__desc">Скриншот сравнительной таблицы Директ, VK, Google Ads, eLama (<code>assets/images/research-competitors.webp</code>)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 Общий анализ -->
+        <div class="research-block">
+          <h2 class="section-heading">Общий анализ</h2>
+          <p class="research-text">
+            Из исследований я понял боли юзеров, частые проблемы с интерфейсом и разобрал общие паттерны решения их проблем и закрытия болей, поэтому я выписал основной список барьеров на флоу, которые смог выделить, и поставил гипотезы для закрытия болей, чтобы затем сформулировать решения проблем.
+          </p>
+
+          <div class="media-frame media-frame--large" data-media-target="research-analysis">
+            <img class="media-frame__img" src="assets/images/research-analysis.png" alt="Общий анализ">
+            <div class="media-frame__placeholder">
+              <div class="media-frame__title">Фреймворк барьеров и продуктовых гипотез</div>
+              <div class="media-frame__desc">Скриншот матрицы проблем и решений онбординга (<code>assets/images/research-analysis.png</code>)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. СЕКЦИЯ ПРОЕКТИРОВАНИЕ
+         ========================================== -->
+    <section class="section" id="solutions">
+      <div class="container">
+        <h2 class="section-heading section-heading--main">Проектирование</h2>
+
+        <div class="steps-flow">
+
+          <!-- Шаг 1 -->
+          <article class="step-card" data-step="1">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Выбор рекламного сервиса.</strong> На интервью респонденты говорили о затруднениях выбора сервиса из-за того, что не видели, входит ли в него знакомая площадка. При выборе им были важны следующие факторы: потенциальный охват, наличие аккаунта и надёжность продукта, поэтому в карточках сервисов я показал именно эти цифры, а также добавил возможность входа и регистрации в аккаунт.
+              </p>
+              <p class="step-card__metric">
+                <strong>Основная метрика:</strong> процент завершённых флоу подключения и доля возвратов на шаг.
+              </p>
+            </div>
+
+            <div class="carousel-box" data-slides='["assets/images/service-1.webp", "assets/images/service-2.webp"]'>
+              <div class="media-frame media-frame--large">
+                <img class="media-frame__img" src="assets/images/service-1.webp" alt="Выбор рекламного сервиса">
+                <div class="media-frame__placeholder">
+                  <div class="media-frame__title">Макет: Выбор сервисов и привязка аккаунтов</div>
+                  <div class="media-frame__desc"><code>assets/images/service-1.webp</code></div>
+                </div>
+              </div>
+              <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Назад">
+                <img src="assets/images/arrow-left.svg" alt="" width="16" height="16">
+              </button>
+              <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Вперёд">
+                <img src="assets/images/arrow-right.svg" alt="" width="16" height="16">
+              </button>
+              <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Шаг 2 -->
+          <article class="step-card" data-step="2">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Вход или регистрация в аккаунт.</strong> Опытные специалисты привязывают всё к одной рабочей почте, но часть держит аккаунты на разных почтах, а часть не имеет аккаунта и хочет попробовать новый сервис. Важно было дать возможность как быстрого подключения (фетч инфы о подключённой почте и автоматическая привязка), так и обычного входа/регистрации, поэтому всё было реализовано с несколькими точками входа, чтобы нельзя было пропустить этот шаг (т.к. без него придётся бросать кампанию заполненной).
+              </p>
+              <p class="step-card__metric">
+                <strong>Основная метрика:</strong> доля вернувшихся в онбординг после привязки аккаунта и процент пользователей, которые создали аккаунт внутри флоу.
+              </p>
+            </div>
+
+            <div class="carousel-box" data-slides='["assets/images/account-1.webp", "assets/images/account-2.webp", "assets/images/account-3.webp"]'>
+              <div class="media-frame media-frame--large">
+                <img class="media-frame__img" src="assets/images/account-1.webp" alt="Вход или регистрация">
+                <div class="media-frame__placeholder">
+                  <div class="media-frame__title">Макет: Быстрая привязка почты и авторизация</div>
+                  <div class="media-frame__desc"><code>assets/images/account-1.webp</code></div>
+                </div>
+              </div>
+              <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Назад">
+                <img src="assets/images/arrow-left.svg" alt="" width="16" height="16">
+              </button>
+              <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Вперёд">
+                <img src="assets/images/arrow-right.svg" alt="" width="16" height="16">
+              </button>
+              <div class="carousel-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Шаг 3 -->
+          <article class="step-card" data-step="3">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Ввод ключевых фраз.</strong> Респонденты привыкли к инпутам в других сервисах, а статистика по каждой фразе в общем списке мешает тому, кто уже сделал ресерч в Вордстате, поэтому ключевые слова вводятся в одном поле, счётчик внутри поля показывает, сколько фраз ещё можно добавить, а данные Вордстат открываются по клику на тег, чтобы можно было проверить (или перепроверить) слово на эффективность. Также продумана валидация ошибок и исправление всех разом или по отдельности.
+              </p>
+              <p class="step-card__metric">
+                <strong>Метрики шага:</strong> доля фраз, у которых открыли данные, и время на шаге.
+              </p>
+            </div>
+
+            <div class="media-frame media-frame--large" data-media-target="keywords">
+              <video class="media-frame__video" data-src="assets/videos/keywords.mp4" autoplay muted loop playsinline preload="none"></video>
+              <div class="media-frame__placeholder">
+                <div class="media-frame__title">Видео: Инпут ключевых слов и виджет Вордстат</div>
+                <div class="media-frame__desc"><code>assets/videos/keywords.mp4</code></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Шаг 4: Dual Media одинаковой высоты -->
+          <article class="step-card" data-step="4">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Нейропомощь для ключевых фраз.</strong> Из опросов я увидел тенденцию недостаточного доверия автоматике, но при этом вечная попытка использования: двое из трёх специалистов используют помощь ИИ, но сразу запрашивают дополнительные данные, чтобы последнее слово всегда было за ними, поэтому мне важно было реализовать эту функцию с метриками, которые закрывают все вопросы о ключевиках.
+              </p>
+              <p class="step-card__text">
+                Также я верифицировал шаг на возникновение ситуации неправильного использования фичи: промпт на отстранённые темы, поэтому сделал привычный формат ввода сообщения в свободной форме, при этом паттерн чаттинга отсутствует. Впоследствии это отмечалось как плюс: доверие повышалось, так как эта реализация "меньше похожа на нейроночную".
+              </p>
+              <p class="step-card__metric">
+                <strong>Отслеживаемые метрики:</strong> доля принятых предложений нейропомощи от всех показанных и время рассмотрения самого списка ключевиков. На долгой дистанции стоит смотреть на частоту использования фичи.
+              </p>
+            </div>
+
+            <div class="dual-media-grid">
+              <div class="carousel-box" data-slides='["assets/images/ai-1.webp", "assets/images/ai-2.webp", "assets/images/ai-3.webp", "assets/images/ai-4.webp"]'>
+                <div class="media-frame media-frame--dual" data-media-target="ai-prompt">
+                  <img class="media-frame__img" src="assets/images/ai-1.webp" alt="Нейропомощь для ключевых фраз">
+                  <div class="media-frame__placeholder">
+                    <div class="media-frame__title">Интерфейс нейропомощи</div>
+                    <div class="media-frame__desc"><code>assets/images/ai-1.webp</code></div>
+                  </div>
+                </div>
+                <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Назад">
+                  <img src="assets/images/arrow-left.svg" alt="" width="16" height="16">
+                </button>
+                <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Вперёд">
+                  <img src="assets/images/arrow-right.svg" alt="" width="16" height="16">
+                </button>
+                <div class="carousel-dots">
+                  <span class="dot active"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <div class="media-frame media-frame--dual" data-media-target="ai-assist">
+                <video class="media-frame__video" data-src="assets/videos/ai-assist.mp4" autoplay muted loop playsinline preload="none"></video>
+                <div class="media-frame__placeholder">
+                  <div class="media-frame__title">Видео: Генерация семантики с метриками</div>
+                  <div class="media-frame__desc"><code>assets/videos/ai-assist.mp4</code></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Шаг 5: Dual Media одинаковой высоты -->
+          <article class="step-card" data-step="5">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Добавление исключений.</strong> Маркетологи любого грейда отмечали, что минус-слова приходится продумывать самостоятельно и часто место их ввода неочевидно, поэтому положительные и отрицательные ключевые слова вводятся на одном экране. Так у юзера появляется общая картина семантического ядра уже на 4-м шаге.
+              </p>
+              <p class="step-card__metric">
+                <strong>Основная метрика для фичи:</strong> доля кампаний с исключениями и выхода из неё.
+              </p>
+            </div>
+
+            <div class="dual-media-grid">
+              <div class="media-frame media-frame--dual" data-media-target="negative-words">
+                <img class="media-frame__img" src="assets/images/neg-1.webp" alt="Экран минус-слов и семантики">
+                <div class="media-frame__placeholder">
+                  <div class="media-frame__title">Экран минус-слов и семантики</div>
+                  <div class="media-frame__desc"><code>assets/images/neg-1.webp</code></div>
+                </div>
+              </div>
+              <div class="media-frame media-frame--dual" data-media-target="negative-metrics">
+                <img class="media-frame__img" src="assets/images/neg-2.webp" alt="Аналитика исключений">
+                <div class="media-frame__placeholder">
+                  <div class="media-frame__title">Аналитика исключений</div>
+                  <div class="media-frame__desc"><code>assets/images/neg-2.webp</code></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Шаг 6: Dual Media одинаковой высоты -->
+          <article class="step-card" data-step="6">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Импорт ключевиков.</strong> Опытные респонденты приходят с готовым списком из Вордстата или таблицы, поэтому мы допускаем и этот вариант ввода ключевых фраз. Если в списке есть ошибки, сервис проверяет его при импорте и показывает ошибку у конкретной фразы, чтобы не приходилось искать правила импорта в документации.
+              </p>
+              <p class="step-card__metric">
+                <strong>Метрики шага:</strong> доля фраз, добавленных импортом, и процент импортированных после ошибки списков слов.
+              </p>
+            </div>
+
+            <div class="media-frame media-frame--large" data-media-target="import">
+              <video class="media-frame__video" data-src="assets/videos/import.mp4" autoplay muted loop playsinline preload="none"></video>
+              <div class="media-frame__placeholder">
+                <div class="media-frame__title">Видео: Импорт с подсветкой ошибок</div>
+                <div class="media-frame__desc"><code>assets/videos/import.mp4</code></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Шаг 7 -->
+          <article class="step-card" data-step="7">
+            <div class="step-card__header">
+              <p class="step-card__text">
+                <strong>Аудитория.</strong> Респонденты не видели охвата при выбранных настройках, не понимали, что подставлено по умолчанию, и не замечали включённого расширенного гео (а иногда и не знали об этой фиче), а я в явном виде подсветил её наличие и поместил в интерфейс счётчик целевого охвата, который даёт понимание потенциальной привлекаемой аудитории. Так устраняется шанс получения негативного опыта на фоне несовпадения "ожидание/реальность".
+              </p>
+              <p class="step-card__metric">
+                <strong>Отслеживаемые метрики:</strong> доля пользователей, изменивших настройки после просмотра охвата, время на шаге и паттерны взаимодействия с панелью прогноза аудитории.
+              </p>
+            </div>
+
+            <div class="dual-media-grid">
+              <div class="carousel-box" data-slides='["assets/images/aud-1.webp", "assets/images/aud-2.webp", "assets/images/aud-3.webp", "assets/images/aud-4.webp"]'>
+                <div class="media-frame media-frame--dual">
+                  <img class="media-frame__img" src="assets/images/aud-1.webp" alt="Настройка аудитории и прогноз охвата">
+                  <div class="media-frame__placeholder">
+                    <div class="media-frame__title">Экраны настройки аудитории</div>
+                    <div class="media-frame__desc"><code>assets/images/aud-1.webp</code></div>
+                  </div>
+                </div>
+                <button type="button" class="carousel-arrow carousel-arrow--prev" aria-label="Назад">
+                  <img src="assets/images/arrow-left.svg" alt="" width="16" height="16">
+                </button>
+                <button type="button" class="carousel-arrow carousel-arrow--next" aria-label="Вперёд">
+                  <img src="assets/images/arrow-right.svg" alt="" width="16" height="16">
+                </button>
+                <div class="carousel-dots">
+                  <span class="dot active"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <div class="media-frame media-frame--dual" data-media-target="audience">
+                <video class="media-frame__video" data-src="assets/videos/audience.mp4" autoplay muted loop playsinline preload="none"></video>
+                <div class="media-frame__placeholder">
+                  <div class="media-frame__title">Видео: Настройка аудитории и прогноз охвата</div>
+                  <div class="media-frame__desc"><code>assets/videos/audience.mp4</code></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. СЕКЦИЯ О МЕТРИКАХ (ТЕКСТОМ ПО АБЗАЦАМ БЕЗ КАРТОЧЕК)
+         ========================================== -->
+    <section class="section" id="metrics">
+      <div class="container">
+        <h2 class="section-heading">Ключевые метрики</h2>
+
+        <div class="metrics-paragraphs">
+          <p class="metrics-paragraphs__intro">
+            После того как макеты готовы к передаче в разработку, я подготавливаю список метрик, которые нужно отслеживать в дальнейшем для улучшения текущего флоу и оценки принятых решений. Важно, что все они влияют на главную бизнес-цель — увеличение Onboarding Retention и LTV.
+          </p>
+
+          <p class="metrics-paragraphs__item">
+            <strong>Completion Rate и Time to Value (TTV).</strong> Для интерфейса первая показывает, проходит ли человек флоу целиком, а падение на шаге указывает на экран, который нужно чинить. Вторая показывает, где экран заставляет думать или искать: если время растёт, на нём что-то не так. Для бизнеса это основа цели: без завершения человек не запускает кампанию и не получает ценность продукта, а чем быстрее он её получит, тем выше шанс, что останется.
+          </p>
+
+          <p class="metrics-paragraphs__item">
+            <strong>Step Back Rate, Error Rate и Rejection Rate.</strong> Для интерфейса возврат назад значит, что человек что-то не понял или ошибся, а вторая и третья метрики указывают на конкретное поле или состояние: ввод, импорт с ошибкой, отказ от подсказки. Для бизнеса каждый возврат — это потерянное время и риск ухода, а на Месте и Аудитории ещё и риск слить бюджет. Ошибки в настройках стоят пользователю денег и доверия к продукту.
+          </p>
+
+          <p class="metrics-paragraphs__item">
+            <strong>Repeat Usage Rate онбординга и AI Suggestion Acceptance Rate.</strong> Для интерфейса первая показывает, что путь стал привычным и не требует разбираться заново, а вторая показывает, работает ли обоснование в цифрах и доверяют ли подсказкам. Для бизнеса повторное использование прямо отвечает на цель: систему кампаний создают в AdFlow, а не в кабинетах платформ. Принятые подсказки сокращают ручную работу, а доверие к автоматике определяет, станут ли на неё опираться.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         7. СЕКЦИЯ ЧАСТЫЕ ВОПРОСЫ (FAQ)
+         ========================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="faq-section-title">Частые вопросы</h2>
+
+        <div class="faq-list" id="faqAccordion">
+
+          <div class="faq-row">
+            <button type="button" class="faq-row__header" aria-expanded="false">
+              <span class="faq-row__title">Завершение</span>
+              <img src="assets/images/chevron-down.svg" class="faq-row__chevron" alt="" width="16" height="8">
+            </button>
+            <div class="faq-row__content">
+              <p class="faq-row__answer">
+                Финальный шаг онбординга включает прозрачный чеклист проверки параметров, расчёт бюджета и мгновенную отправку кампании в выбранные кабинеты. Пользователь получает ясный статус готовности и перенаправляется на дашборд аналитики без задержек.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-row__header" aria-expanded="false">
+              <span class="faq-row__title">Трудности на шагах</span>
+              <img src="assets/images/chevron-down.svg" class="faq-row__chevron" alt="" width="16" height="8">
+            </button>
+            <div class="faq-row__content">
+              <p class="faq-row__answer">
+                Основными трудностями на старте были ручной ввод сотен ключевиков и неочевидные настройки гео. Мы сняли эти барьеры интеграцией Wordstat в клик по тегу, автовалидацией импорта и умным счетчиком прогноза аудитории.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-row__header" aria-expanded="false">
+              <span class="faq-row__title">Реальный опыт</span>
+              <img src="assets/images/chevron-down.svg" class="faq-row__chevron" alt="" width="16" height="8">
+            </button>
+            <div class="faq-row__content">
+              <p class="faq-row__answer">
+                Решения тестировались на 18 действующих специалистах разного грейда. Респонденты отметили, что единое окно минус-слов сократило время настройки кампании на треть, а отсутствие навязчивого чат-бота в нейропомощи вызвало больше доверия к автоподбору.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button type="button" class="faq-row__header" aria-expanded="false">
+              <span class="faq-row__title">Сколько времени занимает проектирование и как передаются макеты?</span>
+              <img src="assets/images/chevron-down.svg" class="faq-row__chevron" alt="" width="16" height="8">
+            </button>
+            <div class="faq-row__content">
+              <p class="faq-row__answer">
+                Проект занимает от 3 до 6 недель в зависимости от масштаба. Макеты оформляются в единую дизайн-систему Figma со всеми состояниями (Hover, Active, Error, Loading, Empty state), адаптивными сетками и интерактивными прототипами для разработчиков.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       8. МОДАЛЬНОЕ ОКНО ПО СКРИНУ 2 (БЕЗ СКРОЛЛБАРА И ЛИШНИХ ПОЛЕЙ)
+       "Можете написать мне заказ" -> "Контакты" -> [Написать] [Забить]
+       ========================================== -->
+  <div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__container">
+      <button type="button" class="modal__close-x" id="modalCloseX" aria-label="Закрыть окно">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Форма заявки по скрину 2 -->
+      <div class="modal__content" id="modalFormContent">
+        <form class="modal__form" id="orderForm" novalidate>
+          
+          <h2 class="modal__heading" id="modalTitle">Можете написать мне заказ</h2>
+          <div class="form-group">
+            <input type="text" id="orderTask" name="orderTask" class="form-input" placeholder="Например: Хочу крутой ленд" required>
+            <span class="form-error-msg">Опишите задачу</span>
+          </div>
+
+          <h3 class="modal__heading modal__heading--sub">Контакты</h3>
+          <div class="form-group">
+            <input type="text" id="userPhone" name="userPhone" class="form-input" placeholder="Номер телефона" required>
+            <span class="form-error-msg">Укажите телефон</span>
+          </div>
+          <div class="form-group">
+            <input type="text" id="userTg" name="userTg" class="form-input" placeholder="tg: @povarrrov">
+          </div>
+
+          <div class="modal__btn-row">
+            <button type="submit" class="btn btn--modal-white" id="submitOrderBtn">
+              <span class="btn__text">Написать</span>
+              <span class="btn__spinner" style="display: none;"></span>
+            </button>
+            <button type="button" class="btn btn--modal-red" id="modalCloseBtn">
+              Забить
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Сообщение об успешной отправке ("в никуда") -->
+      <div class="modal__success" id="modalSuccessContent" style="display: none;">
+        <h3 class="modal__success-title">Заявка отправлена!</h3>
+        <p class="modal__success-text">
+          Спасибо за обращение. Сообщение в демонстрационном режиме улетело «в никуда».
+        </p>
+        <button type="button" class="btn btn--modal-white" id="successCloseBtn">
+          Понятно
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       9. ПЛАШКА COOKIE (ДС САЙТА)
+       ========================================== -->
+  <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie" aria-live="polite" hidden>
+    <div class="cookie-banner__card">
+      <button type="button" class="cookie-banner__close" id="cookieCloseBtn" aria-label="Закрыть уведомление">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="cookie-banner__body">
+        <p class="cookie-banner__title">Мы используем cookie</p>
+        <p class="cookie-banner__text">Только для работы сайта — без рекламы и стороннего трекинга. Выбор сохраняется в браузере.</p>
+      </div>
+      <div class="cookie-banner__actions">
+        <button type="button" class="btn btn--primary btn--cookie" id="cookieAcceptBtn">Понятно</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Кнопка "Наверх" (ЗЕЛЁНЫЙ ФОН С ТЁМНОЙ СТРЕЛКОЙ) -->
+  <button type="button" class="btn-scroll-top" id="scrollTopBtn" aria-label="В начало">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Скрипты интерактивности -->
+  <script src="js/main.js"></script>
+</body>
+</html>
